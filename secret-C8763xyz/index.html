@@ -406,15 +406,22 @@
           {
             time: "20:30",
             category: "交通",
-            name: "抵達成田機場・立即啟用 JR 東日本 PASS 進東京市區",
-            note: "入境領行李後，至 JR 東日本旅行服務中心兌換並【本日直接啟用】JR 東日本鐵路周遊券（東北地區｜連續5日券 12/26–12/30），搭乘 JR 成田特快 N'EX（全車指定席免費）至東京站，再轉乘 JR 山手線／銀座線前往淺草！",
-            mapUrl: "https://www.google.com/maps/search/?api=1&query=JR成田空港駅",
+            name: "抵達成田機場・兌換並啟用 JR 東日本 PASS",
+            note: "入境領行李後，至 JR 東日本旅行服務中心兌換並【本日直接啟用】JR 東日本鐵路周遊券（東北地區｜連續5日券 12/26–12/30）。",
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=JR成田空港第2・第3ビル駅",
             linkUrl: JR_PASS_OFFICIAL_URL,
             linkText: "JR 東日本 PASS 官網／劃位",
             showJrMapBtn: true
           },
           {
-            time: "晚間",
+            time: "21:47",
+            category: "交通",
+            name: "搭乘 Narita-Express (YOKOHAMA) 54｜成田機場第2・3航廈 21:47 ➔ 東京 22:37",
+            note: "使用 JR 東日本 PASS 免費搭乘全車指定席成田特快 N'EX 54 號前往東京站，抵達東京後再轉乘 JR 山手線／銀座線前往淺草。",
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=JR東京駅"
+          },
+          {
+            time: "23:15",
             category: "住宿",
             name: "入住東京住宿：unito ASAKUSA",
             note: "Hotel Residence Asakusa by unito（淺草區域），辦理入住休息，為明日一早搭新幹線做準備。",
@@ -427,33 +434,55 @@
       {
         day: "Day 2",
         date: "2026/12/27 (日)",
-        title: "從淺草前往上野站搭新幹線・直奔銀山溫泉",
+        title: "搭 Tsubasa 123 遊山形站 ➔ Tsubasa 133 往大石田・銀山溫泉",
         defaultOpen: false,
         items: [
           {
-            time: "上午",
+            time: "06:30",
             category: "交通",
             name: "從 unito ASAKUSA 前往「JR 上野站（新幹線乘車處）」",
-            note: "從住宿步行至地鐵「淺草站」或「田原町站」，搭乘東京地鐵銀座線僅約 5 分鐘即可抵達「上野站」（最推薦搭乘山形新幹線的出發站，動線比東京站更單純！）。點擊下方按鈕可直接開啟從飯店到上野站的導航。",
+            note: "從住宿步行至地鐵「淺草站」或「田原町站」，搭乘東京地鐵銀座線僅約 5 分鐘即可抵達「上野站」。點擊下方按鈕可直接開啟從飯店到上野站的導航。",
             mapUrl: "https://www.google.com/maps/dir/?api=1&origin=Hotel+Residence+Asakusa+by+unito&destination=上野駅+新幹線改札口&travelmode=transit",
             linkUrl: "https://www.google.com/maps/search/?api=1&query=JR上野駅",
             linkText: "JR 上野站定位"
           },
           {
-            time: "午前",
+            time: "07:18",
             category: "交通",
-            name: "搭乘山形新幹線（つばさ）前往山形站 ➔ 大石田站",
-            note: "持 JR 東日本 PASS 於上野站搭乘山形新幹線（つばさ Tsubasa 號，全車指定席務必先劃位），沿途經過「山形站」並一路搭乘至「大石田站」，出站後轉乘飯店接駁車或路線巴士前往銀山溫泉。",
-            mapUrl: "https://www.google.com/maps/search/?api=1&query=山形駅",
+            name: "搭乘山形新幹線 Tsubasa 123｜上野 07:18 ➔ 山形 09:53",
+            note: "持 JR 東日本 PASS 搭乘全車指定席「つばさ 123 號」前往山形站（車程約 2 小時 35 分）。",
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=JR山形駅",
             linkUrl: JR_PASS_OFFICIAL_URL,
             linkText: "えきねっと 劃位官網",
             showJrMapBtn: true
           },
           {
+            time: "09:53",
+            category: "活動",
+            name: "山形車站周邊逛街吃飯（停留約 2 小時 50 分）",
+            note: "寄放行李於山形站置物櫃後，可逛站前百貨 S-PAL 山形、採買冬季裝備或品嚐山形名物（米澤牛、山形冷拉麵、芋煮）。點擊下方快捷按鈕一鍵導航周邊商店與推薦餐廳！",
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=山形駅",
+            quickButtons: [
+              { label: "最近 UNIQLO", icon: "fa-shirt", style: "text-red-700 bg-red-50 hover:bg-red-100 border-red-200", url: "https://www.google.com/maps/search/?api=1&query=UNIQLO+山形駅" },
+              { label: "最近超市", icon: "fa-cart-shopping", style: "text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border-emerald-200", url: "https://www.google.com/maps/search/?api=1&query=ヤマザワ+山形駅" },
+              { label: "最近唐吉軻德", icon: "fa-bag-shopping", style: "text-amber-900 bg-amber-100/90 hover:bg-amber-200 border-amber-300", url: "https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+山形嶋南店" },
+              { label: "最近 Montbell", icon: "fa-mountain", style: "text-teal-900 bg-teal-50 hover:bg-teal-100 border-teal-300", url: "https://www.google.com/maps/search/?api=1&query=Montbell+山形店" },
+              { label: "推薦餐廳（米澤牛登起波）", icon: "fa-utensils", style: "text-orange-800 bg-orange-50 hover:bg-orange-100 border-orange-200", url: "https://www.google.com/maps/search/?api=1&query=米沢牛登起波+山形店" },
+              { label: "推薦餐廳（栄屋本店拉麵）", icon: "fa-bowl-food", style: "text-orange-800 bg-orange-50 hover:bg-orange-100 border-orange-200", url: "https://www.google.com/maps/search/?api=1&query=栄屋本店+山形" }
+            ]
+          },
+          {
+            time: "12:45",
+            category: "交通",
+            name: "搭乘山形新幹線 Tsubasa 133｜山形 12:45 ➔ 大石田 13:16",
+            note: "返回山形站搭乘「つばさ 133 號」前往大石田站（車程 31 分鐘），出站後轉乘飯店接駁車或路線巴士前往銀山溫泉。",
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=大石田駅"
+          },
+          {
             time: "下午",
             category: "住宿",
             name: "入住銀山溫泉：銀山莊（Ginzanso）",
-            note: "享受夢幻的冬日銀山溫泉雪景與日式溫泉旅館一泊二食（記得提前確認大石田站飯店接駁車班次）。",
+            note: "享受夢幻的冬日銀山溫泉雪景與日式溫泉旅館一泊二食（記得提前確認 13:16 抵達大石田站後的飯店接駁車時間）。",
             mapUrl: "https://www.google.com/maps/search/?api=1&query=銀山温泉+銀山荘",
             linkUrl: "https://www.ginzanso.jp/chinese/",
             linkText: "銀山莊中文官網"
@@ -463,15 +492,29 @@
       {
         day: "Day 3",
         date: "2026/12/28 (一)",
-        title: "移動至宮城縣仙台市區",
+        title: "經福島轉乘新幹線前往宮城縣仙台市區",
         defaultOpen: false,
         items: [
           {
-            time: "白天",
+            time: "10:30",
             category: "交通",
-            name: "銀山溫泉退房・搭乘 JR 前往仙台",
-            note: "退房後搭巴士返回大石田站，使用 JR PASS 轉乘新幹線／仙山線前往東北第一大城「仙台市」。",
-            mapUrl: "https://www.google.com/maps/search/?api=1&query=仙台駅"
+            name: "銀山溫泉退房前往大石田站",
+            note: "退房後搭乘銀山莊接駁車或路線巴士前往 JR 大石田站（車程約 35–40 分鐘），準備搭乘 11:27 新幹線。",
+            mapUrl: "https://www.google.com/maps/dir/?api=1&origin=銀山温泉+銀山荘&destination=大石田駅&travelmode=transit"
+          },
+          {
+            time: "11:27",
+            category: "交通",
+            name: "搭乘山形新幹線 Tsubasa 140｜大石田 11:27 ➔ 福島 13:14",
+            note: "抵達大石田站後，搭乘「つばさ 140 號」前往福島站準備轉乘東北新幹線（轉乘時間 23 分鐘）。",
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=JR福島駅"
+          },
+          {
+            time: "13:37",
+            category: "交通",
+            name: "轉乘東北新幹線 Yamabiko 137｜福島 13:37 ➔ 仙台 14:04",
+            note: "於福島站新幹線月台轉乘「やまびこ 137 號」，僅需 27 分鐘即可抵達仙台站！",
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=JR仙台駅"
           },
           {
             time: "下午",
@@ -516,7 +559,7 @@
       {
         day: "Day 5",
         date: "2026/12/30 (三)",
-        title: "下午搭乘新幹線返回東京・晚上入住民宿",
+        title: "搭 Hayabusa 156 返回東京・晚上六本木 rokusan angel",
         defaultOpen: false,
         items: [
           {
@@ -527,22 +570,31 @@
             mapUrl: "https://www.google.com/maps/search/?api=1&query=仙台駅"
           },
           {
-            time: "下午",
+            time: "12:57",
             category: "交通",
-            name: "下午搭乘東北新幹線返回東京（JR PASS 最後一日）",
-            note: "今天是 5 日券 JR 東日本 PASS 效期最後一天，下午從仙台站搭乘東北新幹線（はやぶさ Hayabusa 號）返回東京。",
-            mapUrl: "https://www.google.com/maps/search/?api=1&query=東京駅",
+            name: "搭乘東北新幹線 Hayabusa 156｜仙台 12:57 ➔ 東京 14:32",
+            note: "今天是 5 日券 JR 東日本 PASS 效期最後一天！搭乘全車指定席「はやぶさ 156 號」返回東京站（車程 1 小時 35 分）。",
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=JR東京駅",
             linkUrl: JR_PASS_OFFICIAL_URL,
             linkText: "JR 東日本 PASS 劃位"
           },
           {
-            time: "晚上",
+            time: "下午",
             category: "住宿",
-            name: "晚上入住東京跨年住宿：【離東京鐵塔很近】東京都心民宿",
-            note: "位於東京都心安靜區域，步行 4 分鐘即可抵達最近車站，連住 12/30–12/31 兩晚。",
+            name: "入住東京跨年住宿：【離東京鐵塔很近】東京都心民宿",
+            note: "位於東京都心安靜區域，步行 4 分鐘即可抵達最近車站，連住 12/30–12/31 兩晚。放好行李後準備前往六本木！",
             mapUrl: "https://www.google.com/maps/search/?api=1&query=東京鐵塔",
             linkUrl: "https://www.airbnb.com.tw/rooms/1103254122766692464?unique_share_id=b308cdae-228d-49cf-b994-929513d556af&viralityEntryPoint=1&s=76&source_impression_id=p3_1794154109_P3_4kdIk-xfsOWdM",
             linkText: "Airbnb 房源連結"
+          },
+          {
+            time: "20:30–22:00",
+            category: "活動",
+            name: "六本木看秀：rokusan angel（原 63 Angel / Burlesque Tokyo）",
+            note: "觀賞時間：20:30 ～ 22:00（建議提前 30–40 分鐘到場報到入場）。位於六本木的超人氣華麗歌舞表演秀，記得攜帶護照備查！",
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=rokusan+angel+六本木",
+            linkUrl: "https://rokusanangel.jp/",
+            linkText: "rokusan angel 官網"
           }
         ]
       },
@@ -630,21 +682,21 @@
       {
         day: "Day 9",
         date: "2027/01/03 (日)",
-        title: "伊豆半島自駕遊（連住第二晚）",
+        title: "伊豆大室山・城崎海岸悠閒一日遊",
         defaultOpen: false,
         items: [
           {
-            time: "全日",
+            time: "上午",
             category: "活動",
-            name: "伊豆半島自由探索（大室山・城崎海岸・伊東）",
-            note: "推薦搭乘大室山登山纜車俯瞰火山口與相模灣、走訪城崎海岸門脇吊橋、品嚐伊豆金目鯛海鮮料理（待後續補充細節）。",
-            mapUrl: "https://www.google.com/maps/search/?api=1&query=城ヶ崎海岸+門脇つり橋"
+            name: "大室山登山纜車 ＆ 城崎海岸門脇吊橋",
+            note: "搭乘纜車登上火山口俯瞰富士山與相模灣美景，下午漫步壯麗的火山熔岩海岸線。",
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=大室山登山リフト"
           },
           {
             time: "晚間",
             category: "住宿",
-            name: "續住：大室山城崎包場客房套房",
-            note: "在暖桌裡吃橘子、享受私人包場溫泉，放鬆身心！",
+            name: "續住：大室山城崎包場客房套房（暖桌＆包場溫泉）",
+            note: "伊豆包場溫泉民宿連住第二晚。",
             mapUrl: "https://www.google.com/maps/search/?api=1&query=城ヶ崎海岸+富戸駅"
           }
         ]
@@ -652,78 +704,77 @@
       {
         day: "Day 10",
         date: "2027/01/04 (一)",
-        title: "伊豆自駕返回・晚上還車後入住川崎飯店",
+        title: "伊豆自駕返回東京圈・晚上還車後入住川崎站前",
         defaultOpen: false,
         items: [
           {
             time: "白天",
             category: "活動",
-            name: "伊豆半島最後巡禮・沿海岸線自駕北上",
-            note: "退房後可順遊伊東、熱海或小田原城／箱根周邊享用午餐，下午悠閒開車返回神奈川縣川崎市。",
+            name: "伊豆退房・沿海岸線自駕北上（熱海／小田原／橫濱順遊）",
+            note: "白天悠閒開車北返神奈川方向，可視時間順遊熱海商店街、小田原城或橫濱港未來。",
             mapUrl: "https://www.google.com/maps/search/?api=1&query=熱海駅"
           },
           {
             time: "晚上",
             category: "租車",
-            name: "晚上歸還 NISSAN 租車（武藏新城站前店）",
-            note: "還車前請記得在武藏新城店鋪附近的加油站加滿油（Regular 汽油），並保留最後一張加油收據供店員確認。",
+            name: "晚上還車：NISSAN 租車 武藏新城站前店",
+            note: "還車前請記得在附近加油站加滿油（保留收據），晚上完成還車手續後搭乘 JR 南武線前往川崎站（約 15 分鐘）。",
             mapUrl: "https://www.google.com/maps/search/?api=1&query=2+Chome-15-15+Kamishinjo,+Nakahara+Ward,+Kawasaki,+Kanagawa+211-0045"
           },
           {
             time: "晚間",
             category: "住宿",
-            name: "還車後入住川崎住宿：Nesthotel alt Kawasaki Station",
-            note: "搭 JR 南武線從武藏新城站至川崎站僅約 13 分鐘！入住 Nest Hotel alt 川崎站前，周邊百貨與餐廳林立超方便。",
+            name: "還車後入住：Nesthotel alt Kawasaki Station",
+            note: "位於 JR 川崎站前，周邊百貨與餐廳林立，方便最後採買與整理行李。",
             mapUrl: "https://www.google.com/maps/search/?api=1&query=Nest+Hotel+alt+Kawasaki+Station",
             linkUrl: "https://www.booking.com/hotel/jp/hotel-mid-in-kawasaki-ekimae.zh-tw.html",
-            linkText: "Booking.com 訂房頁面"
+            linkText: "Booking.com 訂房頁"
           }
         ]
       },
       {
         day: "Day 11",
         date: "2027/01/05 (二)",
-        title: "銀座かつかみ 二號店午宴・19:30 搭機返台",
+        title: "午餐「銀座かつかみ 二號店」・19:30 搭機返台",
         defaultOpen: false,
         items: [
           {
             time: "午餐",
             category: "美食",
-            name: "銀座かつかみ 二號店（銀座かつかみ 弐 / Ginza Katsukami 2）",
-            note: "米其林推薦板前炸豬排專門店二號店，預約享用【ランチ】かつかみフルコース（午間全套套餐）。",
+            name: "銀座かつかみ 二號店（銀座かつかみ 弐）｜【ランチ】かつかみフルコース",
+            note: "日本頂級炸豬排料理「銀座かつかみ」二號店午間全套套餐（請準時抵達入席）：",
             mapUrl: "https://www.google.com/maps/search/?api=1&query=銀座かつかみ+弐",
             linkUrl: "https://katsukami.com/ginza-katsukami_jp_02.html",
-            linkText: "銀座かつかみ 二號店官網",
-            // 專屬精緻菜單明細卡片
-            menuTitle: "🍽️【ランチ】かつかみフルコース 完整菜單",
+            linkText: "銀座かつかみ二號店官網",
+            menuTitle: "🍱 【ランチ】かつかみフルコース 完整菜單（共 12 道）",
             menuItems: [
-              "前菜",
-              "ヒレカツ（菲力炸豬排）",
-              "本日の赤身のカツ①（今日紅肉炸豬排①）",
-              "本日の赤身のカツ②（今日紅肉炸豬排②）",
-              "メンチカツ（炸肉餅）",
-              "お口直し（清口小點）",
-              "きた福の蟹コロッケ（北福螃蟹可樂餅）",
-              "お好みのカツ1種（自選炸物 1 種｜到店四選一：●天然アワビのコロッケ 天然鮑魚可樂餅 / ●本日の豚の希少部位 今日豬肉稀有部位 / ●越塚のコンビーフ 越塚鹹牛肉 / ●季節のスペシャル食材 季節特別食材）",
-              "本日のロース系カツ①（今日里肌系炸豬排①）",
-              "本日のロース系カツ②（今日里肌系炸豬排②）",
-              "お食事（主食）",
-              "デザート（甜點）"
+              "前菜（開胃前菜）",
+              "ヒレカツ（腰內肉炸豬排）",
+              "本日の赤身のカツ①（今日精選瘦肉炸豬排 ①）",
+              "本日の赤身のカツ②（今日精選瘦肉炸豬排 ②）",
+              "メンチカツ（特製炸肉餅）",
+              "お口直し（清口小品）",
+              "きた福の蟹コロッケ（名店「きた福」螃蟹可樂餅）",
+              "お好みのカツ 1 種（自選炸物 1 種｜到店四選一：● 天然鮑魚可樂餅 ● 今日豬肉稀有部位 ● 越塚醃牛肉 ● 季節限定特別食材）",
+              "本日のロース系カツ①（今日精選里肌肉系炸豬排 ①）",
+              "本日のロース系カツ②（今日精選里肌肉系炸豬排 ②）",
+              "お食事（主食米飯與湯品）",
+              "デザート（精緻甜點）"
             ]
           },
           {
             time: "16:30",
             category: "交通",
-            name: "前往東京成田機場（NRT）",
-            note: "餐後領取行李，從東京／銀座搭乘成田特快 N'EX 或利木津巴士前往成田機場辦理登機與免稅品最後採買。",
+            name: "前往東京成田機場（NRT）辦理登機",
+            note: "午餐與最後採買結束後，搭乘成田特快 N'EX 或京成電鐵 Skyliner 前往成田機場辦理報到與免稅店採買（建議最晚 17:00 前抵達機場）。",
             mapUrl: "https://www.google.com/maps/search/?api=1&query=成田國際機場"
           },
           {
             time: "19:30",
             category: "航班",
-            name: "航班起飛返台（東京成田 NRT ➔ 桃園 TPE）",
-            note: "19:30 準時起飛返抵台灣，結束充實愉快的 11 天日本跨年之旅！",
-            mapUrl: "https://www.google.com/maps/search/?api=1&query=桃園國際機場"
+            name: "19:30 班機起飛返回台灣",
+            note: "19:30 準時起飛，帶著滿滿回憶與戰利品平安返抵溫暖的家！",
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=成田國際機場"
           }
         ]
       }
@@ -762,7 +813,7 @@
       }
     ];
 
-    // 4. 全程住宿總覽資料 (7 間住宿｜車站優先對應 JR 東日本 PASS 適用車站)
+    // 4. 全程住宿總覽資料 (7 間住宿｜僅顯示 5 公里內存在的車站、UNIQLO、唐吉軻德、量販超市與 Montbell)
     const accommodationsData = [
       {
         dates: "12/26 (六)｜1 晚",
@@ -773,35 +824,38 @@
         bookingUrl: "https://www.agoda.com/zh-tw/hotel-residence-asakusa-by-unito/hotel/taito-ku-jp.html?cid=1844104&ds=i8YsThGvGyUKkuJ2",
         stationLabel: "最近 JR 站（JR 上野站｜PASS可用）",
         stationUrl: "https://www.google.com/maps/search/?api=1&query=JR上野駅",
-        uniqloUrl: "https://www.google.com/maps/search/?api=1&query=UNIQLO+浅草店+Hotel+Residence+Asakusa+by+unito",
-        donkiUrl: "https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+浅草店+Hotel+Residence+Asakusa+by+unito",
-        supermarketUrl: "https://www.google.com/maps/search/?api=1&query=スーパーマーケット+業務スーパー+ライフ+Hotel+Residence+Asakusa+by+unito"
+        uniqloUrl: "https://www.google.com/maps/search/?api=1&query=UNIQLO+浅草店",
+        donkiUrl: "https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+浅草店",
+        supermarketUrl: "https://www.google.com/maps/search/?api=1&query=スーパーマーケット+業務スーパー+ライフ+Hotel+Residence+Asakusa+by+unito",
+        montbellUrl: "https://www.google.com/maps/search/?api=1&query=mont-bell+御徒町店"
       },
       {
         dates: "12/27 (日)｜1 晚",
         area: "山形・銀山溫泉",
         name: "銀山莊 (Ginzanso)",
-        note: "冬日溫泉旅館一泊二食，享受絕美銀山雪景（山區無大型量販，以下為尾花澤／大石田周邊最近超市）。",
+        note: "冬日溫泉旅館一泊二食，享受絕美銀山雪景（溫泉山區方圓 5 公里內無大型量販、UNIQLO、唐吉軻德或 Montbell）。",
         mapUrl: "https://www.google.com/maps/search/?api=1&query=銀山温泉+銀山荘",
         bookingUrl: "https://www.ginzanso.jp/chinese/",
         stationLabel: "最近 JR 站（JR 大石田站｜PASS可用）",
         stationUrl: "https://www.google.com/maps/search/?api=1&query=大石田駅",
-        uniqloUrl: "https://www.google.com/maps/search/?api=1&query=UNIQLO+銀山温泉+銀山荘",
-        donkiUrl: "https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+銀山温泉+銀山荘",
-        supermarketUrl: "https://www.google.com/maps/search/?api=1&query=スーパーマーケット+ヤマザワ+銀山温泉"
+        uniqloUrl: "",
+        donkiUrl: "",
+        supermarketUrl: "",
+        montbellUrl: ""
       },
       {
         dates: "12/28 (一) – 12/29 (二)｜2 晚",
         area: "宮城・仙台市區",
         name: "KOKO HOTEL Sendai Kotodai Park",
-        note: "鄰近勾當台公園與一番町商店街，吃牛舌逛街超方便（JR 仙台站為新幹線樞紐）。",
+        note: "鄰近勾當台公園與一番町商店街，吃牛舌、逛 Montbell 仙台店與採買超方便。",
         mapUrl: "https://www.google.com/maps/search/?api=1&query=KOKO+HOTEL+Sendai+Kotodai+Park",
         bookingUrl: "https://www.polaris-hotels.com/",
         stationLabel: "最近 JR 站（JR 仙台站｜PASS可用）",
         stationUrl: "https://www.google.com/maps/search/?api=1&query=JR仙台駅",
-        uniqloUrl: "https://www.google.com/maps/search/?api=1&query=UNIQLO+KOKO+HOTEL+Sendai+Kotodai+Park",
-        donkiUrl: "https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+KOKO+HOTEL+Sendai+Kotodai+Park",
-        supermarketUrl: "https://www.google.com/maps/search/?api=1&query=スーパーマーケット+西友+イオン+KOKO+HOTEL+Sendai+Kotodai+Park"
+        uniqloUrl: "https://www.google.com/maps/search/?api=1&query=UNIQLO+仙台AER店",
+        donkiUrl: "https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+晩翠通店",
+        supermarketUrl: "https://www.google.com/maps/search/?api=1&query=スーパーマーケット+西友+イオン+KOKO+HOTEL+Sendai+Kotodai+Park",
+        montbellUrl: "https://www.google.com/maps/search/?api=1&query=Montbell+仙台店"
       },
       {
         dates: "12/30 (三) – 12/31 (四)｜2 晚",
@@ -812,48 +866,52 @@
         bookingUrl: "https://www.airbnb.com.tw/rooms/1103254122766692464?unique_share_id=b308cdae-228d-49cf-b994-929513d556af&viralityEntryPoint=1&s=76&source_impression_id=p3_1794154109_P3_4kdIk-xfsOWdM",
         stationLabel: "最近 JR 站（JR 濱松町站｜PASS可用）",
         stationUrl: "https://www.google.com/maps/search/?api=1&query=JR浜松町駅",
-        uniqloUrl: "https://www.google.com/maps/search/?api=1&query=UNIQLO+東京タワー",
-        donkiUrl: "https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+東京タワー",
-        supermarketUrl: "https://www.google.com/maps/search/?api=1&query=スーパーマーケット+成城石井+まいばすけっと+東京タワー"
+        uniqloUrl: "https://www.google.com/maps/search/?api=1&query=Uniqlo+Tokyo+銀座",
+        donkiUrl: "https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+六本木店",
+        supermarketUrl: "https://www.google.com/maps/search/?api=1&query=スーパーマーケット+成城石井+まいばすけっと+東京タワー",
+        montbellUrl: "https://www.google.com/maps/search/?api=1&query=mont-bell+東京京橋店"
       },
       {
         dates: "01/01 (五)｜1 晚",
         area: "山梨・河口湖",
         name: "河口湖班鄉間別墅飯店 (Kawaguchiko Country Cottage Ban)",
-        note: "自駕首日入住富士山腳下的森林度假別墅，距離富士急行線河口湖站車程約 10 分鐘。",
+        note: "自駕首日入住富士山腳下的森林度假別墅，5 公里內有 Ogino 超市、唐吉軻德、UNIQLO 與 Montbell 富士吉田店。",
         mapUrl: "https://www.google.com/maps/search/?api=1&query=Kawaguchiko+Country+Cottage+Ban",
         bookingUrl: "https://www.trip.com/w/dtdNO2lM5X2",
         stationLabel: "最近車站（河口湖站）",
         stationUrl: "https://www.google.com/maps/search/?api=1&query=河口湖駅",
-        uniqloUrl: "https://www.google.com/maps/search/?api=1&query=UNIQLO+Kawaguchiko+Country+Cottage+Ban",
-        donkiUrl: "https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+Kawaguchiko+Country+Cottage+Ban",
-        supermarketUrl: "https://www.google.com/maps/search/?api=1&query=オギノ+河口湖店+スーパーマーケット"
+        uniqloUrl: "https://www.google.com/maps/search/?api=1&query=UNIQLO+富士吉田店",
+        donkiUrl: "https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+河口湖インター店",
+        supermarketUrl: "https://www.google.com/maps/search/?api=1&query=オギノ+河口湖店",
+        montbellUrl: "https://www.google.com/maps/search/?api=1&query=Montbell+富士吉田店"
       },
       {
         dates: "01/02 (六) – 01/03 (日)｜2 晚",
         area: "靜岡・伊豆大室山",
         name: "包場溫泉與暖桌｜大室山城崎包場客房套房",
-        note: "距離海邊 1 分鐘路程（2 間臥室、2 間廁所），鄰近伊豆急行線富戶站（提供免費接送）。",
+        note: "距離海邊 1 分鐘路程，鄰近富戶站（5 公里內有東急 Store 超市；UNIQLO、唐吉軻德與 Montbell 皆超過 5 公里已隱藏）。",
         mapUrl: "https://www.google.com/maps/search/?api=1&query=城ヶ崎海岸+富戸駅",
         bookingUrl: "https://www.airbnb.com.tw/rooms/44198916?guests=1&adults=1&s=67&unique_share_id=643d9260-7f78-4a92-a9fa-94045ed31472",
         stationLabel: "最近車站（富戶站）",
         stationUrl: "https://www.google.com/maps/search/?api=1&query=富戸駅",
-        uniqloUrl: "https://www.google.com/maps/search/?api=1&query=UNIQLO+伊東+富戸駅",
-        donkiUrl: "https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+伊東+富戸駅",
-        supermarketUrl: "https://www.google.com/maps/search/?api=1&query=マックスバリュ+フードストアあおき+伊東+富戸駅"
+        uniqloUrl: "",
+        donkiUrl: "",
+        supermarketUrl: "https://www.google.com/maps/search/?api=1&query=東急ストア+伊豆高原店",
+        montbellUrl: ""
       },
       {
         dates: "01/04 (一)｜1 晚",
         area: "神奈川・川崎站前",
         name: "Nesthotel alt Kawasaki Station",
-        note: "還車後入住川崎站前飯店，步行數分鐘即達川崎站，周邊百貨與餐廳林立超方便。",
+        note: "還車後入住川崎站前飯店，步行 5 分鐘內即達川崎站、Montbell 川崎店、UNIQLO 與唐吉軻德。",
         mapUrl: "https://www.google.com/maps/search/?api=1&query=Nest+Hotel+alt+Kawasaki+Station",
         bookingUrl: "https://www.booking.com/hotel/jp/hotel-mid-in-kawasaki-ekimae.zh-tw.html",
         stationLabel: "最近車站（川崎站）",
         stationUrl: "https://www.google.com/maps/search/?api=1&query=川崎駅",
-        uniqloUrl: "https://www.google.com/maps/search/?api=1&query=UNIQLO+Nest+Hotel+alt+Kawasaki+Station",
-        donkiUrl: "https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+Nest+Hotel+alt+Kawasaki+Station",
-        supermarketUrl: "https://www.google.com/maps/search/?api=1&query=スーパーマーケット+ライフ+業務スーパー+川崎駅"
+        uniqloUrl: "https://www.google.com/maps/search/?api=1&query=UNIQLO+川崎ダイス店",
+        donkiUrl: "https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+ピカソ川崎銀柳街店",
+        supermarketUrl: "https://www.google.com/maps/search/?api=1&query=スーパーマーケット+ライフ+業務スーパー+川崎駅",
+        montbellUrl: "https://www.google.com/maps/search/?api=1&query=Montbell+川崎ルフロン店"
       }
     ];
 
@@ -1158,6 +1216,17 @@
 
                 ${item.note ? `<p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">${item.note}</p>` : ''}
 
+                ${item.quickButtons ? `
+                  <div class="flex flex-wrap items-center gap-1.5 mb-3">
+                    ${item.quickButtons.map(btn => `
+                      <a href="${btn.url}" target="_blank" rel="noopener noreferrer" 
+                         class="inline-flex items-center gap-1.5 text-xs font-bold border px-2.5 py-1 rounded-lg transition-colors ${btn.style}">
+                        <i class="fa-solid ${btn.icon}"></i> ${btn.label}
+                      </a>
+                    `).join('')}
+                  </div>
+                ` : ''}
+
                 ${menuHTML}
 
                 <!-- 操作按鈕列 (Google 地圖 & 相關連結 & JR PASS 區域地圖) -->
@@ -1348,37 +1417,51 @@
       `).join('');
     }
 
-    // 渲染分頁二：住宿總覽卡片
+    // 渲染分頁二：7 間住宿卡片總覽
     function renderAccommodations() {
       const container = document.getElementById('accommodations-container');
       container.innerHTML = accommodationsData.map(h => `
-        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
-          <div class="space-y-1.5 flex-1 min-w-0">
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div class="space-y-1.5 min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-xs font-bold text-indigo-700 bg-indigo-100/80 px-2.5 py-0.5 rounded-md">${h.dates}</span>
-              <span class="text-xs font-semibold text-slate-500"><i class="fa-solid fa-map-pin mr-1"></i>${h.area}</span>
+              <span class="text-xs font-semibold text-slate-500"><i class="fa-solid fa-map-pin mr-1 text-rose-400"></i>${h.area}</span>
             </div>
-            <h3 class="text-sm sm:text-base font-bold text-slate-800 leading-snug">${h.name}</h3>
+            <h3 class="text-sm sm:text-base font-bold text-slate-800">${h.name}</h3>
             <p class="text-xs text-slate-600 leading-relaxed">${h.note}</p>
 
-            <!-- 最近車站、UNIQLO、唐吉軻德與量販店超市 快捷搜尋按鈕列 -->
+            <!-- 最近車站、UNIQLO、唐吉軻德、量販店超市與 Montbell（僅顯示 5 公里內有店鋪者） -->
             <div class="flex flex-wrap items-center gap-2 pt-1.5">
-              <a href="${h.stationUrl}" target="_blank" rel="noopener noreferrer" 
-                 class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-2.5 py-1 rounded-lg transition-colors">
-                <i class="fa-solid fa-train-subway text-sky-600"></i> ${h.stationLabel || '最近車站'}
-              </a>
-              <a href="${h.uniqloUrl}" target="_blank" rel="noopener noreferrer" 
-                 class="inline-flex items-center gap-1.5 text-xs font-bold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 px-2.5 py-1 rounded-lg transition-colors">
-                <i class="fa-solid fa-shirt text-red-600"></i> 最近 UNIQLO
-              </a>
-              <a href="${h.donkiUrl}" target="_blank" rel="noopener noreferrer" 
-                 class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900 bg-amber-100/90 hover:bg-amber-200 border border-amber-300 px-2.5 py-1 rounded-lg transition-colors">
-                <i class="fa-solid fa-bag-shopping text-amber-700"></i> 最近唐吉軻德
-              </a>
-              <a href="${h.supermarketUrl}" target="_blank" rel="noopener noreferrer" 
-                 class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1 rounded-lg transition-colors">
-                <i class="fa-solid fa-cart-shopping text-emerald-600"></i> 最近量販店超市
-              </a>
+              ${h.stationUrl ? `
+                <a href="${h.stationUrl}" target="_blank" rel="noopener noreferrer" 
+                   class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-2.5 py-1 rounded-lg transition-colors">
+                  <i class="fa-solid fa-train-subway text-sky-600"></i> ${h.stationLabel || '最近車站'}
+                </a>
+              ` : ''}
+              ${h.uniqloUrl ? `
+                <a href="${h.uniqloUrl}" target="_blank" rel="noopener noreferrer" 
+                   class="inline-flex items-center gap-1.5 text-xs font-bold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 px-2.5 py-1 rounded-lg transition-colors">
+                  <i class="fa-solid fa-shirt text-red-600"></i> 最近 UNIQLO
+                </a>
+              ` : ''}
+              ${h.donkiUrl ? `
+                <a href="${h.donkiUrl}" target="_blank" rel="noopener noreferrer" 
+                   class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900 bg-amber-100/90 hover:bg-amber-200 border border-amber-300 px-2.5 py-1 rounded-lg transition-colors">
+                  <i class="fa-solid fa-bag-shopping text-amber-700"></i> 最近唐吉軻德
+                </a>
+              ` : ''}
+              ${h.supermarketUrl ? `
+                <a href="${h.supermarketUrl}" target="_blank" rel="noopener noreferrer" 
+                   class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1 rounded-lg transition-colors">
+                  <i class="fa-solid fa-cart-shopping text-emerald-600"></i> 最近量販店超市
+                </a>
+              ` : ''}
+              ${h.montbellUrl ? `
+                <a href="${h.montbellUrl}" target="_blank" rel="noopener noreferrer" 
+                   class="inline-flex items-center gap-1.5 text-xs font-bold text-teal-900 bg-teal-50 hover:bg-teal-100 border border-teal-300 px-2.5 py-1 rounded-lg transition-colors">
+                  <i class="fa-solid fa-mountain text-teal-600"></i> 最近 Montbell
+                </a>
+              ` : ''}
             </div>
           </div>
           

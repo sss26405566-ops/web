@@ -18,6 +18,7 @@
     // 🎨 【主題顏色自訂區】目前為「冬日雪景藍 × 溫泉暖琥珀」質感配色
     // =========================================================================
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -52,53 +53,94 @@
     .accordion-inner {
       overflow: hidden;
     }
+
+    /* 深色模式（護眼模式）全域質感微調 */
+    html.dark body {
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    html.dark .bg-white {
+      background-color: #151f32 !important;
+    }
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/90 {
+      background-color: #1e293b !important;
+    }
+    html.dark .bg-slate-100 {
+      background-color: #273449 !important;
+    }
+    html.dark .border-slate-200,
+    html.dark .border-slate-200\/80,
+    html.dark .border-slate-200\/90,
+    html.dark .border-slate-100 {
+      border-color: #334155 !important;
+    }
+    html.dark .text-slate-800,
+    html.dark .text-slate-700 {
+      color: #f1f5f9 !important;
+    }
+    html.dark .text-slate-600,
+    html.dark .text-slate-500 {
+      color: #cbd5e1 !important;
+    }
+    html.dark input[type="number"] {
+      background-color: #0f172a;
+      color: #f8fafc;
+      border-color: #334155;
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900 pb-20">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900 pb-20 transition-colors duration-300">
 
-  <!-- 頂部 Banner 區塊 -->
-  <header class="relative bg-gradient-to-br from-slate-900 via-brand-900 to-indigo-950 text-white overflow-hidden shadow-xl">
-    <!-- 背景冬日雪景光暈裝飾 -->
-    <div class="absolute top-0 right-0 -mt-20 -mr-20 w-80 h-80 rounded-full bg-sky-400/15 blur-3xl pointer-events-none"></div>
-    <div class="absolute bottom-0 left-0 -mb-16 -ml-16 w-60 h-60 rounded-full bg-amber-400/10 blur-2xl pointer-events-none"></div>
+  <!-- 頂部質感橫幅 Header -->
+  <header class="bg-gradient-to-br from-slate-900 via-brand-900 to-sky-800 text-white pt-8 pb-12 px-4 sm:px-6 relative overflow-hidden shadow-lg">
+    <!-- 背景雪景裝飾光暈 -->
+    <div class="absolute -top-24 -right-24 w-72 h-72 bg-sky-400/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
 
-    <div class="max-w-3xl mx-auto px-5 pt-10 pb-9 relative z-10">
-      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-        <div class="flex-1 min-w-0">
-          <!-- 日期與天數膠囊標籤 -->
-          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-sky-200 mb-3">
-            <span id="trip-dates" class="bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1 rounded-full flex items-center gap-1.5">
-              <!-- JS 自動填入 -->
-            </span>
-            <span id="trip-duration" class="bg-amber-500/20 text-amber-200 border border-amber-400/30 px-3 py-1 rounded-full font-semibold">
-              <!-- JS 自動填入 -->
-            </span>
-          </div>
-
-          <!-- 主標題與副標題 -->
-          <h1 id="trip-title" class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-2.5 leading-snug text-white">
-            <!-- JS 自動填入 -->
-          </h1>
-          <p id="trip-subtitle" class="text-slate-300 text-sm sm:text-base mb-5 sm:mb-6">
-            <!-- JS 自動填入 -->
-          </p>
-        </div>
+    <div class="max-w-3xl mx-auto relative z-10 space-y-5">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <span id="trip-dates" class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md border border-white/20 px-3 py-1 rounded-full text-sky-100">
+          <i class="fa-regular fa-calendar"></i> 2026/12/26 (六) – 2027/01/05 (二)
+        </span>
+        <span id="trip-duration" class="bg-amber-400/90 text-slate-900 px-2.5 py-1 rounded-full font-bold shadow-xs">
+          11 天 10 夜
+        </span>
       </div>
 
-      <!-- 底部資訊列與控制按鈕 -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-white/15">
-        <!-- 旅程亮點標籤 -->
-        <div class="flex items-center gap-2 flex-wrap text-xs text-sky-100/90">
-          <span class="bg-white/10 px-2.5 py-1 rounded-md"><i class="fa-solid fa-train mr-1 text-sky-300"></i>JR PASS 東日本</span>
-          <span class="bg-white/10 px-2.5 py-1 rounded-md"><i class="fa-solid fa-torii-gate mr-1 text-rose-300"></i>C109 跨年</span>
-          <span class="bg-white/10 px-2.5 py-1 rounded-md"><i class="fa-solid fa-car mr-1 text-amber-300"></i>河口湖・伊豆自駕</span>
-        </div>
+      <div class="space-y-2">
+        <h1 id="trip-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug text-white">
+          2026–2027 日本跨年之旅｜東北銀山溫泉・C109・河口湖與伊豆自駕
+        </h1>
+        <p id="trip-subtitle" class="text-xs sm:text-sm text-sky-100/90 leading-relaxed max-w-2xl">
+          橫跨關東、東北銀山溫泉雪景、東京跨年與富士山伊豆自駕的 11 日冬日假期
+        </p>
+      </div>
 
-        <!-- 全部展開 / 全部收合按鈕 -->
-        <button id="toggle-all-btn" onclick="toggleAllDays()" class="self-start sm:self-auto bg-white text-slate-900 hover:bg-sky-50 active:scale-95 transition-all text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-md flex items-center gap-2 cursor-pointer">
-          <i id="toggle-all-icon" class="fa-solid fa-angles-down text-brand-600 transition-transform duration-300"></i>
-          <span id="toggle-all-text">全部展開</span>
-        </button>
+      <!-- 頂部快捷控制列 -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+        <!-- 開會次數計數器 ＋ 深色模式 ＋ 全部展開 / 全部收合按鈕 -->
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <div class="inline-flex items-center bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-1 shadow-md">
+            <button id="meeting-count-btn" onclick="incrementMeetingCount()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 active:scale-95 transition-all text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-users text-amber-900"></i>
+              <span>開會次數：<span id="meeting-count-num" class="font-mono">0</span></span>
+            </button>
+            <button onclick="resetMeetingCount()" title="清除開會次數" class="text-sky-100 hover:text-rose-200 hover:bg-white/10 active:scale-95 transition-all text-xs font-semibold px-2.5 py-1.5 rounded-lg cursor-pointer ml-1">
+              <i class="fa-solid fa-rotate-left mr-0.5"></i>清除
+            </button>
+          </div>
+
+          <button id="dark-mode-btn" onclick="toggleDarkMode()" title="切換深色/淺色模式" class="bg-white/15 hover:bg-white/25 text-white border border-white/20 active:scale-95 transition-all text-xs sm:text-sm font-bold px-3 py-2 rounded-xl shadow-md flex items-center gap-1.5 cursor-pointer backdrop-blur-md">
+            <i id="dark-mode-icon" class="fa-solid fa-moon text-amber-300"></i>
+            <span id="dark-mode-text" class="hidden sm:inline">深色</span>
+          </button>
+
+          <button id="toggle-all-btn" onclick="toggleAllDays()" class="bg-white text-slate-900 hover:bg-sky-50 active:scale-95 transition-all text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-md flex items-center gap-2 cursor-pointer">
+            <i id="toggle-all-icon" class="fa-solid fa-angles-down text-brand-600 transition-transform duration-300"></i>
+            <span id="toggle-all-text">全部展開</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -182,46 +224,94 @@
         </div>
       </div>
 
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 分頁三：餐廳口袋名單（東京 5 間 ＋ 仙台 3 間）                        -->
-    <!-- ===================================================================== -->
-    <section id="view-food" class="hidden space-y-5">
-      <!-- 可愛 Q 版吃貨小插畫橫幅 -->
-      <div class="bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 border border-amber-200/80 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 shadow-2xs">
-        <div class="w-14 h-14 shrink-0 flex items-center justify-center">
-          <!-- Q版端拉麵與烤牛舌小貓插圖 -->
-          <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#fed7aa" stroke-width="2" />
-            <!-- 貓耳 -->
-            <path d="M26,34 L22,16 L38,25 Z" fill="#fdba74" stroke="#7c2d12" stroke-width="2" stroke-linejoin="round" />
-            <path d="M74,34 L78,16 L62,25 Z" fill="#fdba74" stroke="#7c2d12" stroke-width="2" stroke-linejoin="round" />
-            <!-- 圓臉 -->
-            <ellipse cx="50" cy="44" rx="24" ry="20" fill="#fff1e6" stroke="#7c2d12" stroke-width="2" />
-            <!-- 幸福眯眯眼 (> <) -->
-            <path d="M36,41 L42,44 L36,47" fill="none" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M64,41 L58,44 L64,47" fill="none" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-            <!-- 腮紅與流口水開心嘴 -->
-            <ellipse cx="34" cy="49" rx="4" ry="2.2" fill="#fda4af" />
-            <ellipse cx="66" cy="49" rx="4" ry="2.2" fill="#fda4af" />
-            <path d="M45,50 Q50,57 55,50 Z" fill="#fb7185" stroke="#7c2d12" stroke-width="1.5" />
-            <!-- 拉麵碗 -->
-            <path d="M26,64 L74,64 C72,82 62,88 50,88 C38,88 28,82 26,64 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2" />
-            <rect x="33" y="60" width="34" height="4" rx="2" fill="#fde047" />
-            <path d="M36,55 Q34,49 38,45" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" />
-            <path d="M64,55 Q66,49 62,45" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" />
-          </svg>
+      <!-- 4. 日幣 ⇄ 台幣 簡易匯率換算小工具 -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center text-sm">
+              <i class="fa-solid fa-coins"></i>
+            </span>
+            日幣 ⇄ 台幣 匯率換算
+          </h2>
+          <div class="flex items-center gap-1.5 text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+            <span>參考匯率：1 JPY ≈</span>
+            <input id="fx-rate" type="number" step="0.001" value="0.215" oninput="convertFromJpy()" class="w-16 text-center font-mono font-bold text-slate-800 bg-white border border-slate-300 rounded px-1 py-0.5 focus:outline-none focus:ring-1 focus:ring-brand-500">
+            <span>TWD</span>
+          </div>
         </div>
-        <div class="min-w-0 flex-1">
-          <div class="text-xs sm:text-sm font-bold text-amber-900">「開動啦！東京拉麵燒肉 ＆ 仙台厚切牛舌全攻略」</div>
-          <p class="text-[11px] sm:text-xs text-amber-800/80 mt-0.5 leading-relaxed">
-            點擊下方城市標題可展開／收合，每間店皆可一鍵展開「招牌菜單」查看必點菜色與預算！
-          </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="fx-jpy" class="block text-xs font-semibold text-slate-500 mb-1">日幣金額 (JPY ¥)</label>
+            <input id="fx-jpy" type="number" placeholder="例如：5000" value="1000" oninput="convertFromJpy()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-base font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+          </div>
+          <div>
+            <label for="fx-twd" class="block text-xs font-semibold text-slate-500 mb-1">約合台幣 (TWD NT$)</label>
+            <input id="fx-twd" type="number" placeholder="例如：1000" oninput="convertFromTwd()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-base font-bold text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5 mt-3">
+          <button onclick="setJpyQuick(500)" class="text-xs font-semibold bg-slate-100 hover:bg-amber-100 text-slate-700 px-2.5 py-1 rounded-lg cursor-pointer transition-colors">¥500</button>
+          <button onclick="setJpyQuick(1000)" class="text-xs font-semibold bg-slate-100 hover:bg-amber-100 text-slate-700 px-2.5 py-1 rounded-lg cursor-pointer transition-colors">¥1,000</button>
+          <button onclick="setJpyQuick(3000)" class="text-xs font-semibold bg-slate-100 hover:bg-amber-100 text-slate-700 px-2.5 py-1 rounded-lg cursor-pointer transition-colors">¥3,000</button>
+          <button onclick="setJpyQuick(5000)" class="text-xs font-semibold bg-slate-100 hover:bg-amber-100 text-slate-700 px-2.5 py-1 rounded-lg cursor-pointer transition-colors">¥5,000</button>
+          <button onclick="setJpyQuick(10000)" class="text-xs font-semibold bg-slate-100 hover:bg-amber-100 text-slate-700 px-2.5 py-1 rounded-lg cursor-pointer transition-colors">¥10,000</button>
         </div>
       </div>
 
-      <!-- 餐廳口袋名單手風琴由 JS 動態渲染 -->
+      <!-- 5. 緊急聯絡 ＆ 旅遊常用日文小抄 -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
+        <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-kit-medical"></i>
+          </span>
+          緊急聯絡電話 ＆ 旅遊常用日文小抄
+        </h2>
+
+        <!-- 緊急電話 -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <a href="tel:110" class="bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl p-3 flex items-center justify-between transition-colors">
+            <div>
+              <div class="text-xs font-bold text-rose-700">日本報警</div>
+              <div class="text-lg font-mono font-bold text-rose-900">110</div>
+            </div>
+            <i class="fa-solid fa-shield-halved text-rose-400 text-xl"></i>
+          </a>
+          <a href="tel:119" class="bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-xl p-3 flex items-center justify-between transition-colors">
+            <div>
+              <div class="text-xs font-bold text-amber-800">救護車 / 火警</div>
+              <div class="text-lg font-mono font-bold text-amber-900">119</div>
+            </div>
+            <i class="fa-solid fa-truck-medical text-amber-500 text-xl"></i>
+          </a>
+          <a href="tel:+818010097179" class="bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-xl p-3 flex items-center justify-between transition-colors">
+            <div>
+              <div class="text-[11px] font-bold text-sky-800">駐日代表處緊急電話</div>
+              <div class="text-xs font-mono font-bold text-sky-900 mt-0.5">080-1009-7179</div>
+            </div>
+            <i class="fa-solid fa-phone-volume text-sky-500 text-lg"></i>
+          </a>
+        </div>
+
+        <!-- 常用日文小抄 -->
+        <div class="space-y-2 pt-1">
+          <div class="text-xs font-bold text-slate-500"><i class="fa-regular fa-comment-dots mr-1"></i>點擊即可複製日文，直接給店員看也超方便：</div>
+          <div id="japanese-phrases-container" class="grid grid-cols-1 gap-2">
+            <!-- JS 動態生成 -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 分頁三：餐廳口袋名單 (東京 ＋ 仙台牛舌名店＆招牌菜單)                  -->
+    <!-- ===================================================================== -->
+    <section id="view-food" class="hidden space-y-4">
+      <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+        <span><i class="fa-solid fa-utensils text-amber-500 mr-1"></i>點擊城市標題可收合／展開，點「查看招牌菜單」可瀏覽必點菜色</span>
+      </div>
+
+      <!-- 餐廳口袋名單由 JS 動態渲染 -->
       <div id="food-container" class="space-y-4"></div>
     </section>
 
@@ -386,6 +476,7 @@
       {
         day: "Day 1",
         date: "2026/12/26 (六)",
+        weather: { icon: "fa-sun", color: "text-amber-500", text: "東京 晴時多雲 4°C～11°C" },
         title: "13:30 桃園集合・抵達成田啟用 JR PASS 前往淺草",
         defaultOpen: true, // 預設展開第一天
         items: [
@@ -434,6 +525,7 @@
       {
         day: "Day 2",
         date: "2026/12/27 (日)",
+        weather: { icon: "fa-snowflake", color: "text-sky-500", text: "銀山溫泉 有雪 -3°C～2°C" },
         title: "搭 Tsubasa 123 遊山形站 ➔ Tsubasa 133 往大石田・銀山溫泉",
         defaultOpen: false,
         items: [
@@ -492,6 +584,7 @@
       {
         day: "Day 3",
         date: "2026/12/28 (一)",
+        weather: { icon: "fa-cloud-sun", color: "text-sky-400", text: "仙台 多雲時晴 0°C～6°C" },
         title: "經福島轉乘新幹線前往宮城縣仙台市區",
         defaultOpen: false,
         items: [
@@ -530,6 +623,7 @@
       {
         day: "Day 4",
         date: "2026/12/29 (二)",
+        weather: { icon: "fa-cloud", color: "text-slate-400", text: "仙台 陰時有雪 -1°C～5°C" },
         title: "仙台自由探索與領取 C109 手環",
         defaultOpen: false,
         items: [
@@ -559,6 +653,7 @@
       {
         day: "Day 5",
         date: "2026/12/30 (三)",
+        weather: { icon: "fa-sun", color: "text-amber-500", text: "東京 晴朗 3°C～10°C" },
         title: "搭 Hayabusa 156 返回東京・晚上六本木 rokusan angel",
         defaultOpen: false,
         items: [
@@ -601,6 +696,7 @@
       {
         day: "Day 6",
         date: "2026/12/31 (四)",
+        weather: { icon: "fa-wind", color: "text-sky-500", text: "東京 海邊風強 2°C～9°C" },
         title: "Comic Market 109 (C109) ＆ 跨年夜",
         defaultOpen: false,
         items: [
@@ -623,6 +719,7 @@
       {
         day: "Day 7",
         date: "2027/01/01 (五)",
+        weather: { icon: "fa-cloud-sun", color: "text-sky-500", text: "河口湖 晴冷 -4°C～6°C" },
         title: "上午先取車 ➔ 開車遊高尾山 ➔ 開車前往河口湖",
         defaultOpen: false,
         items: [
@@ -658,6 +755,7 @@
       {
         day: "Day 8",
         date: "2027/01/02 (六)",
+        weather: { icon: "fa-sun", color: "text-amber-500", text: "伊豆 晴時多雲 4°C～12°C" },
         title: "自駕前往伊豆・包場溫泉與暖桌民宿",
         defaultOpen: false,
         items: [
@@ -682,6 +780,7 @@
       {
         day: "Day 9",
         date: "2027/01/03 (日)",
+        weather: { icon: "fa-sun", color: "text-amber-500", text: "伊豆 晴朗 3°C～11°C" },
         title: "伊豆大室山・城崎海岸悠閒一日遊",
         defaultOpen: false,
         items: [
@@ -704,6 +803,7 @@
       {
         day: "Day 10",
         date: "2027/01/04 (一)",
+        weather: { icon: "fa-cloud-sun", color: "text-slate-400", text: "川崎/東京 晴時多雲 3°C～10°C" },
         title: "伊豆自駕返回東京圈・晚上還車後入住川崎站前",
         defaultOpen: false,
         items: [
@@ -735,6 +835,7 @@
       {
         day: "Day 11",
         date: "2027/01/05 (二)",
+        weather: { icon: "fa-sun", color: "text-amber-500", text: "東京 晴朗 3°C～10°C" },
         title: "午餐「銀座かつかみ 二號店」・19:30 搭機返台",
         defaultOpen: false,
         items: [
@@ -827,13 +928,14 @@
         uniqloUrl: "https://www.google.com/maps/search/?api=1&query=UNIQLO+浅草店",
         donkiUrl: "https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+浅草店",
         supermarketUrl: "https://www.google.com/maps/search/?api=1&query=スーパーマーケット+業務スーパー+ライフ+Hotel+Residence+Asakusa+by+unito",
-        montbellUrl: "https://www.google.com/maps/search/?api=1&query=mont-bell+御徒町店"
+        montbellUrl: "https://www.google.com/maps/search/?api=1&query=mont-bell+御徒町店",
+        laundryUrl: "https://www.google.com/maps/search/?api=1&query=コインランドリー+Hotel+Residence+Asakusa+by+unito"
       },
       {
         dates: "12/27 (日)｜1 晚",
         area: "山形・銀山溫泉",
         name: "銀山莊 (Ginzanso)",
-        note: "冬日溫泉旅館一泊二食，享受絕美銀山雪景（溫泉山區方圓 5 公里內無大型量販、UNIQLO、唐吉軻德或 Montbell）。",
+        note: "冬日溫泉旅館一泊二食，享受絕美銀山雪景（溫泉山區方圓 5 公里內無大型量販、UNIQLO、唐吉軻德、Montbell 或投幣式自助洗衣店）。",
         mapUrl: "https://www.google.com/maps/search/?api=1&query=銀山温泉+銀山荘",
         bookingUrl: "https://www.ginzanso.jp/chinese/",
         stationLabel: "最近 JR 站（JR 大石田站｜PASS可用）",
@@ -841,7 +943,8 @@
         uniqloUrl: "",
         donkiUrl: "",
         supermarketUrl: "",
-        montbellUrl: ""
+        montbellUrl: "",
+        laundryUrl: ""
       },
       {
         dates: "12/28 (一) – 12/29 (二)｜2 晚",
@@ -855,7 +958,8 @@
         uniqloUrl: "https://www.google.com/maps/search/?api=1&query=UNIQLO+仙台AER店",
         donkiUrl: "https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+晩翠通店",
         supermarketUrl: "https://www.google.com/maps/search/?api=1&query=スーパーマーケット+西友+イオン+KOKO+HOTEL+Sendai+Kotodai+Park",
-        montbellUrl: "https://www.google.com/maps/search/?api=1&query=Montbell+仙台店"
+        montbellUrl: "https://www.google.com/maps/search/?api=1&query=Montbell+仙台店",
+        laundryUrl: "https://www.google.com/maps/search/?api=1&query=コインランドリー+KOKO+HOTEL+Sendai+Kotodai+Park"
       },
       {
         dates: "12/30 (三) – 12/31 (四)｜2 晚",
@@ -869,7 +973,8 @@
         uniqloUrl: "https://www.google.com/maps/search/?api=1&query=Uniqlo+Tokyo+銀座",
         donkiUrl: "https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+六本木店",
         supermarketUrl: "https://www.google.com/maps/search/?api=1&query=スーパーマーケット+成城石井+まいばすけっと+東京タワー",
-        montbellUrl: "https://www.google.com/maps/search/?api=1&query=mont-bell+東京京橋店"
+        montbellUrl: "https://www.google.com/maps/search/?api=1&query=mont-bell+東京京橋店",
+        laundryUrl: "https://www.google.com/maps/search/?api=1&query=コインランドリー+東京タワー"
       },
       {
         dates: "01/01 (五)｜1 晚",
@@ -883,13 +988,14 @@
         uniqloUrl: "https://www.google.com/maps/search/?api=1&query=UNIQLO+富士吉田店",
         donkiUrl: "https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+河口湖インター店",
         supermarketUrl: "https://www.google.com/maps/search/?api=1&query=オギノ+河口湖店",
-        montbellUrl: "https://www.google.com/maps/search/?api=1&query=Montbell+富士吉田店"
+        montbellUrl: "https://www.google.com/maps/search/?api=1&query=Montbell+富士吉田店",
+        laundryUrl: "https://www.google.com/maps/search/?api=1&query=コインランドリー+河口湖"
       },
       {
         dates: "01/02 (六) – 01/03 (日)｜2 晚",
         area: "靜岡・伊豆大室山",
         name: "包場溫泉與暖桌｜大室山城崎包場客房套房",
-        note: "距離海邊 1 分鐘路程，鄰近富戶站（5 公里內有東急 Store 超市；UNIQLO、唐吉軻德與 Montbell 皆超過 5 公里已隱藏）。",
+        note: "距離海邊 1 分鐘路程，鄰近富戶站（5 公里內有東急 Store 超市與投幣式自助洗衣店；UNIQLO、唐吉軻德與 Montbell 皆超過 5 公里已隱藏）。",
         mapUrl: "https://www.google.com/maps/search/?api=1&query=城ヶ崎海岸+富戸駅",
         bookingUrl: "https://www.airbnb.com.tw/rooms/44198916?guests=1&adults=1&s=67&unique_share_id=643d9260-7f78-4a92-a9fa-94045ed31472",
         stationLabel: "最近車站（富戶站）",
@@ -897,7 +1003,8 @@
         uniqloUrl: "",
         donkiUrl: "",
         supermarketUrl: "https://www.google.com/maps/search/?api=1&query=東急ストア+伊豆高原店",
-        montbellUrl: ""
+        montbellUrl: "",
+        laundryUrl: "https://www.google.com/maps/search/?api=1&query=コインランドリー+伊豆高原+富戸"
       },
       {
         dates: "01/04 (一)｜1 晚",
@@ -911,7 +1018,8 @@
         uniqloUrl: "https://www.google.com/maps/search/?api=1&query=UNIQLO+川崎ダイス店",
         donkiUrl: "https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+ピカソ川崎銀柳街店",
         supermarketUrl: "https://www.google.com/maps/search/?api=1&query=スーパーマーケット+ライフ+業務スーパー+川崎駅",
-        montbellUrl: "https://www.google.com/maps/search/?api=1&query=Montbell+川崎ルフロン店"
+        montbellUrl: "https://www.google.com/maps/search/?api=1&query=Montbell+川崎ルフロン店",
+        laundryUrl: "https://www.google.com/maps/search/?api=1&query=コインランドリー+Nest+Hotel+alt+Kawasaki+Station"
       }
     ];
 
@@ -1109,6 +1217,16 @@
       }
     ];
 
+    // 7. 旅遊常用日文小抄資料
+    const japanesePhrases = [
+      { category: "自駕加油", jp: "レギュラー満タンでお願いします。", zh: "請幫我加滿 Regular（一般無鉛）汽油。" },
+      { category: "飯店寄放", jp: "チェックイン前に荷物を預かってもらえますか？", zh: "入住前可以先寄放行李嗎？" },
+      { category: "飯店寄放", jp: "チェックアウト後に荷物を預かってもらえますか？", zh: "退房後可以先寄放行李嗎？" },
+      { category: "餐廳點餐", jp: "中国語のメニューはありますか？", zh: "請問有中文菜單嗎？" },
+      { category: "餐廳結帳", jp: "お会計をお願いします。", zh: "麻煩幫我結帳。" },
+      { category: "免稅退稅", jp: "免税手続きをお願いできますか？", zh: "請問可以幫我辦理免稅嗎？" }
+    ];
+
 
     // =========================================================================
     // ⚙️ 【系統渲染與互動邏輯區】以下程式碼負責生成畫面與互動功能，無需修改
@@ -1126,13 +1244,115 @@
     };
 
     function initApp() {
+      initDarkMode();
       renderHeader();
+      renderMeetingCount();
       renderItinerary();
       renderTransport();
       renderAccommodations();
       renderChecklist();
+      renderJapanesePhrases();
+      convertFromJpy();
       renderFoodList();
       updateToggleAllButtonState();
+    }
+
+    // 深色模式（護眼模式）切換與永久記憶
+    const DARK_MODE_KEY = 'jp_2026_2027_trip_dark_mode';
+
+    function initDarkMode() {
+      const isDark = localStorage.getItem(DARK_MODE_KEY) === 'true';
+      applyDarkMode(isDark);
+    }
+
+    function toggleDarkMode() {
+      const isCurrentlyDark = document.documentElement.classList.contains('dark');
+      const next = !isCurrentlyDark;
+      localStorage.setItem(DARK_MODE_KEY, String(next));
+      applyDarkMode(next);
+    }
+
+    function applyDarkMode(isDark) {
+      const icon = document.getElementById('dark-mode-icon');
+      const text = document.getElementById('dark-mode-text');
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        if (icon) icon.className = 'fa-solid fa-sun text-amber-300';
+        if (text) text.textContent = '淺色';
+      } else {
+        document.documentElement.classList.remove('dark');
+        if (icon) icon.className = 'fa-solid fa-moon text-amber-300';
+        if (text) text.textContent = '深色';
+      }
+    }
+
+    // 日幣 ⇄ 台幣 匯率換算
+    function getFxRate() {
+      const rate = parseFloat(document.getElementById('fx-rate')?.value || '0.215');
+      return isNaN(rate) || rate <= 0 ? 0.215 : rate;
+    }
+
+    function convertFromJpy() {
+      const jpyEl = document.getElementById('fx-jpy');
+      const twdEl = document.getElementById('fx-twd');
+      if (!jpyEl || !twdEl) return;
+      const jpy = parseFloat(jpyEl.value);
+      twdEl.value = isNaN(jpy) ? '' : Math.round(jpy * getFxRate());
+    }
+
+    function convertFromTwd() {
+      const jpyEl = document.getElementById('fx-jpy');
+      const twdEl = document.getElementById('fx-twd');
+      if (!jpyEl || !twdEl) return;
+      const twd = parseFloat(twdEl.value);
+      jpyEl.value = isNaN(twd) ? '' : Math.round(twd / getFxRate());
+    }
+
+    function setJpyQuick(amount) {
+      const jpyEl = document.getElementById('fx-jpy');
+      if (!jpyEl) return;
+      jpyEl.value = amount;
+      convertFromJpy();
+    }
+
+    // 渲染旅遊常用日文小抄
+    function renderJapanesePhrases() {
+      const container = document.getElementById('japanese-phrases-container');
+      if (!container) return;
+      container.innerHTML = japanesePhrases.map(p => `
+        <button onclick="copyText('${p.jp.replace(/'/g, "\\'")}', '已複製日文')" 
+                class="w-full text-left bg-slate-50 hover:bg-sky-50 border border-slate-200/80 rounded-xl p-3 flex items-center justify-between gap-3 transition-colors cursor-pointer">
+          <div class="min-w-0">
+            <span class="inline-block text-[10px] font-bold text-sky-700 bg-sky-100 px-2 py-0.5 rounded mb-1">${p.category}</span>
+            <div class="text-sm font-bold text-slate-800">${p.jp}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${p.zh}</div>
+          </div>
+          <i class="fa-regular fa-copy text-slate-400 shrink-0"></i>
+        </button>
+      `).join('');
+    }
+
+    // 開會次數計數器 (永久儲存於 localStorage，直到按清除為止)
+    const MEETING_COUNT_KEY = 'jp_2026_2027_trip_meeting_count';
+
+    function renderMeetingCount() {
+      const count = parseInt(localStorage.getItem(MEETING_COUNT_KEY) || '0', 10);
+      const numEl = document.getElementById('meeting-count-num');
+      if (numEl) numEl.textContent = isNaN(count) ? 0 : count;
+    }
+
+    function incrementMeetingCount() {
+      const current = parseInt(localStorage.getItem(MEETING_COUNT_KEY) || '0', 10);
+      const next = (isNaN(current) ? 0 : current) + 1;
+      localStorage.setItem(MEETING_COUNT_KEY, String(next));
+      renderMeetingCount();
+      showToast(`開會次數 +1（目前累計 ${next} 次）`);
+    }
+
+    function resetMeetingCount() {
+      localStorage.removeItem(MEETING_COUNT_KEY);
+      renderMeetingCount();
+      showToast('已清除開會次數');
     }
 
     // 渲染頂部 Banner
@@ -1270,8 +1490,16 @@
                   ${dayObj.day}
                 </div>
                 <div class="min-w-0">
-                  <div class="text-xs font-semibold text-brand-600 mb-0.5">
-                    ${dayObj.date}
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mb-0.5">
+                    <span class="text-xs font-semibold text-brand-600">
+                      ${dayObj.date}
+                    </span>
+                    ${dayObj.weather ? `
+                      <span class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600 bg-slate-100 border border-slate-200/80 px-2 py-0.5 rounded-full">
+                        <i class="fa-solid ${dayObj.weather.icon} ${dayObj.weather.color}"></i>
+                        ${dayObj.weather.text}
+                      </span>
+                    ` : ''}
                   </div>
                   <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-800 truncate">
                     ${dayObj.title}
@@ -1460,6 +1688,12 @@
                 <a href="${h.montbellUrl}" target="_blank" rel="noopener noreferrer" 
                    class="inline-flex items-center gap-1.5 text-xs font-bold text-teal-900 bg-teal-50 hover:bg-teal-100 border border-teal-300 px-2.5 py-1 rounded-lg transition-colors">
                   <i class="fa-solid fa-mountain text-teal-600"></i> 最近 Montbell
+                </a>
+              ` : ''}
+              ${h.laundryUrl ? `
+                <a href="${h.laundryUrl}" target="_blank" rel="noopener noreferrer" 
+                   class="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-800 bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 px-2.5 py-1 rounded-lg transition-colors">
+                  <i class="fa-solid fa-jug-detergent text-cyan-600"></i> 最近自助洗烘衣
                 </a>
               ` : ''}
             </div>
